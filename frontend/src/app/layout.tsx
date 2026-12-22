@@ -10,8 +10,6 @@ const description =
   "QR ordering, the kitchen display, customer loyalty and the owner’s dashboard, connected in one platform for restaurants.";
 
 export const metadata: Metadata = {
-  // The live address, once there is one; without it the social preview image points at localhost
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title,
   description,
   openGraph: { title, description, type: "website", images: ["/entrance.jpg"] },

@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { supabase } from "@/lib/supabase";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 const TYPES = ["Restaurant", "Café", "Quick-service", "Fine dining", "Cloud kitchen", "Chain or franchise"];
 
 const FIELDS = [
@@ -40,24 +40,14 @@ export default function DemoForm() {
     }
     setErrors({});
     setState("sending");
-    try {
-      const response = await fetch(`${API_URL}/demo-requests`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      if (response.status === 422) {
-        const { detail } = (await response.json()) as { detail: { loc: string[] }[] };
-        const names = detail.map((d) => d.loc[1]).filter((name) => FIELDS.some((f) => f.name === name));
-        if (names.length) {
-          setState("idle");
-          return show(names);
-        }
-      }
-      setState(response.ok ? "sent" : "failed");
-    } catch {
-      setState("failed");
-    }
+    const { website, ...request } = data;
+    // The hidden field is only ever filled in by bots: thank them and save nothing
+    if (website) return setState("sent");
+    if (!supabase) return setState("failed");
+    const { error } = await supabase
+      .from("demo_requests")
+      .insert(Object.fromEntries(Object.entries(request).map(([name, value]) => [name, value.trim()])));
+    setState(error ? "failed" : "sent");
   }
 
   if (state === "sent") {

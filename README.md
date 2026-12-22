@@ -12,7 +12,6 @@ docker compose up -d                       # Postgres :5432, Redis :6379
 cd backend
 cp .env.example .env
 uv sync
-uv run alembic upgrade head              # creates the tables
 uv run uvicorn app.main:app --reload       # http://localhost:8000/health
 uv run pytest
 
@@ -32,10 +31,11 @@ The homepage is one walk through a 3D restaurant, driven by scroll. `frontend/DE
 - `src/components/world/`: the restaurant. It is built in code, so there are no model files to download.
 - `public/entrance.jpg`: shown while the 3D loads, and instead of it on devices without WebGL, with data saver on, or with very little memory. Re-capture it if the entrance changes.
 
-**Book a demo** posts to `POST /demo-requests` and saves to the `demo_requests` table. To read the requests:
-`select * from demo_requests order by created_at desc;`
+### Hosting
 
-Before going live, set `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_SITE_URL` for the frontend build, and add the site's address to `CORS_ORIGINS` in the backend.
+Vercel builds the site from `main` using `vercel.json`, with the public Supabase values in `frontend/.env.production`. Import the repository with the default settings.
+
+**Book a demo** saves to the `demo_requests` table in Supabase. Create it once by running `supabase/migrations/20261222000000_demo_requests.sql` in the Supabase SQL Editor. Read the requests in the Supabase Table Editor.
 
 Kitchen screens connect to `ws://localhost:8000/ws/kitchen`; any JSON sent there is broadcast to every connected screen.
 

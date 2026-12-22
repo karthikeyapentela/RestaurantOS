@@ -1,29 +1,27 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Manrope, Marcellus } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin", "latin-ext"] });
+const marcellus = Marcellus({ variable: "--font-marcellus", subsets: ["latin"], weight: "400" });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const title = "Restaurant Growth OS";
+const description =
+  "QR ordering, the kitchen display, customer loyalty and the owner’s dashboard, connected in one platform for restaurants.";
 
 export const metadata: Metadata = {
-  title: "Restaurant Growth OS",
-  description: "QR ordering, kitchen display and owner dashboard for restaurants",
+  // The live address, once there is one; without it the social preview image points at localhost
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  title,
+  description,
+  openGraph: { title, description, type: "website", images: ["/entrance.jpg"] },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${manrope.variable} ${marcellus.variable} antialiased`}>
+      <body>{children}</body>
     </html>
   );
 }

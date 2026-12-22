@@ -1,26 +1,109 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Roles and reasons for these tokens are in DESIGN.md */
+@theme {
+  --color-charcoal: #15181a;
+  --color-graphite: #202427;
+  --color-line: #383d41;
+  --color-amber: #f2a541;
+  --color-gold: #c3a269;
+  --color-linen: #f5ede0;
+  --color-ash: #b5b2ac;
+  --color-paper: #efe6d3;
+  --color-ink: #1d1a18;
+  --color-chilli: #f08a72;
+
+  --text-display: clamp(2.5rem, 1.4rem + 3.4vw, 4.25rem);
+  --text-display--line-height: 1.04;
+  --text-title: clamp(2.125rem, 1.5rem + 2.6vw, 3.75rem);
+  --text-title--line-height: 1.08;
+  --text-lede: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-lede--line-height: 1.55;
+
+  --radius-control: 0.625rem;
+  --radius-panel: 1.25rem;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-marcellus), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
+  background: var(--color-charcoal);
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-linen);
+  font-family: var(--font-sans);
+}
+
+h1, h2 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 3px;
+}
+
+@utility gutter {
+  margin-inline: auto;
+  width: min(100% - 2.5rem, 78rem);
+}
+
+@utility button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.75rem 1.375rem;
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms, border-color 150ms;
+}
+
+@utility button-primary {
+  background: var(--color-amber);
+  color: var(--color-ink);
+  &:hover { background: #ffb95c; }
+  &:disabled { background: var(--color-line); color: var(--color-ash); cursor: not-allowed; }
+}
+
+@utility button-secondary {
+  border: 1px solid rgb(245 237 224 / 0.45);
+  background: rgb(21 24 26 / 0.45);
+  &:hover { border-color: var(--color-linen); background: rgb(21 24 26 / 0.7); }
+}
+
+/* A table lamp: the page's status light. Lit means it's working. */
+@utility lamp {
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: #4b5054;
+  transition: background-color 400ms, box-shadow 400ms;
+  &[data-lit="true"] {
+    background: var(--color-amber);
+    box-shadow: 0 0 14px 3px rgb(242 165 65 / 0.55);
+  }
+}
+
+/* On phones: the scene shows through at the top and the words sit on solid ground below it */
+@utility veil {
+  background: linear-gradient(to bottom, transparent, rgb(15 15 15 / 0.9) 42svh);
+}
+
+/* Keeps words readable over the 3D room without boxing them in */
+@utility scrim {
+  background:
+    linear-gradient(to top, rgb(15 15 15 / 0.9), rgb(15 15 15 / 0.5) 45%, transparent 80%);
+  @media (width >= 64rem) {
+    background: linear-gradient(to right, rgb(15 15 15 / 0.86), rgb(15 15 15 / 0.45) 38%, transparent 62%);
+  }
 }

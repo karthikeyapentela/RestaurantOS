@@ -32,10 +32,11 @@ The homepage is one walk through a 3D restaurant, driven by scroll. `frontend/DE
 - `src/components/world/`: the restaurant. It is built in code, so there are no model files to download.
 - `public/entrance.jpg`: shown while the 3D loads, and instead of it on devices without WebGL, with data saver on, or with very little memory. Re-capture it if the entrance changes.
 
-**Book a demo** posts to `POST /demo-requests` and saves to the `demo_requests` table. To read the requests:
-`select * from demo_requests order by created_at desc;`
+### Hosting
 
-Before going live, set `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_SITE_URL` for the frontend build, and add the site's address to `CORS_ORIGINS` in the backend.
+Netlify builds the site from `main` using `netlify.toml`. No settings or keys are needed.
+
+**Book a demo** goes to Netlify Forms: requests appear under Forms in the Netlify project, and form detection must be switched on there. Sending the form does nothing on `localhost`. The backend also has `POST /demo-requests`, which saves to Postgres; the website doesn't use it until the backend is hosted.
 
 Kitchen screens connect to `ws://localhost:8000/ws/kitchen`; any JSON sent there is broadcast to every connected screen.
 

@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+// Submissions go to Netlify Forms, which knows the form from public/__forms.html
 const TYPES = ["Restaurant", "Café", "Quick-service", "Fine dining", "Cloud kitchen", "Chain or franchise"];
 
 const FIELDS = [
@@ -41,19 +41,11 @@ export default function DemoForm() {
     setErrors({});
     setState("sending");
     try {
-      const response = await fetch(`${API_URL}/demo-requests`, {
+      const response = await fetch("/", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ "form-name": "book-a-demo", ...data }).toString(),
       });
-      if (response.status === 422) {
-        const { detail } = (await response.json()) as { detail: { loc: string[] }[] };
-        const names = detail.map((d) => d.loc[1]).filter((name) => FIELDS.some((f) => f.name === name));
-        if (names.length) {
-          setState("idle");
-          return show(names);
-        }
-      }
       setState(response.ok ? "sent" : "failed");
     } catch {
       setState("failed");

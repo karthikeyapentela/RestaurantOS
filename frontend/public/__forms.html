@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head><title>Form definitions</title><meta name="robots" content="noindex" /></head>
+  <body>
+    <!-- Netlify reads this file at deploy time to learn which forms exist. Field names must match src/components/site/DemoForm.tsx. -->
+    <form name="book-a-demo" method="POST" data-netlify="true" netlify-honeypot="website" hidden>
+      <input type="hidden" name="subject" value="New demo request from your website" />
+      <input name="name" />
+      <input name="restaurant" />
+      <input name="phone" />
+      <input name="email" />
+      <input name="restaurant_type" />
+      <textarea name="message"></textarea>
+      <input name="website" />
+    </form>
+  </body>
+</html>

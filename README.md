@@ -12,7 +12,6 @@ docker compose up -d                       # Postgres :5432, Redis :6379
 cd backend
 cp .env.example .env
 uv sync
-uv run alembic upgrade head              # creates the tables
 uv run uvicorn app.main:app --reload       # http://localhost:8000/health
 uv run pytest
 
@@ -34,9 +33,9 @@ The homepage is one walk through a 3D restaurant, driven by scroll. `frontend/DE
 
 ### Hosting
 
-Netlify builds the site from `main` using `netlify.toml`. No settings or keys are needed.
+Vercel builds the site from `main` using `vercel.json`, with the public Supabase values in `frontend/.env.production`. Import the repository with the default settings.
 
-**Book a demo** goes to Netlify Forms: requests appear under Forms in the Netlify project, and form detection must be switched on there. Sending the form does nothing on `localhost`. The backend also has `POST /demo-requests`, which saves to Postgres; the website doesn't use it until the backend is hosted.
+**Book a demo** saves to the `demo_requests` table in Supabase. Create it once by running `supabase/migrations/20261222000000_demo_requests.sql` in the Supabase SQL Editor. Read the requests in the Supabase Table Editor.
 
 Kitchen screens connect to `ws://localhost:8000/ws/kitchen`; any JSON sent there is broadcast to every connected screen.
 

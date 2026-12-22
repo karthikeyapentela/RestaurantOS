@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { supabase } from "@/lib/supabase";
 
-// Submissions go to Netlify Forms, which knows the form from public/__forms.html
 const TYPES = ["Restaurant", "Café", "Quick-service", "Fine dining", "Cloud kitchen", "Chain or franchise"];
 
 const FIELDS = [
@@ -40,16 +40,14 @@ export default function DemoForm() {
     }
     setErrors({});
     setState("sending");
-    try {
-      const response = await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({ "form-name": "book-a-demo", ...data }).toString(),
-      });
-      setState(response.ok ? "sent" : "failed");
-    } catch {
-      setState("failed");
-    }
+    const { website, ...request } = data;
+    // The hidden field is only ever filled in by bots: thank them and save nothing
+    if (website) return setState("sent");
+    if (!supabase) return setState("failed");
+    const { error } = await supabase
+      .from("demo_requests")
+      .insert(Object.fromEntries(Object.entries(request).map(([name, value]) => [name, value.trim()])));
+    setState(error ? "failed" : "sent");
   }
 
   if (state === "sent") {

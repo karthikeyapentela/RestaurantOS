@@ -10,8 +10,6 @@ const description =
   "QR ordering, the kitchen display, customer loyalty and the owner’s dashboard, connected in one platform for restaurants.";
 
 export const metadata: Metadata = {
-  // Netlify sets URL to the live address when it builds
-  metadataBase: new URL(process.env.URL ?? "http://localhost:3000"),
   title,
   description,
   openGraph: { title, description, type: "website", images: ["/entrance.jpg"] },

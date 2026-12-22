@@ -7,7 +7,6 @@ from sqlalchemy import text
 
 from app.config import settings
 from app.db import engine
-from app.demo_requests import router as demo_requests_router
 
 redis_client = redis.from_url(settings.redis_url, decode_responses=True)
 
@@ -26,7 +25,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-app.include_router(demo_requests_router)
 
 
 async def _check(coro) -> str:
